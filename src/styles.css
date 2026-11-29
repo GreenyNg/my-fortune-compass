@@ -1,3 +1,423 @@
+/* Tailwind v4 styles and shared design tokens for The Fortune Compass. */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-sea: var(--sea);
+  --color-sage: var(--sage);
+  --color-antique: var(--antique);
+  --color-parchment: var(--parchment);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.45rem;
+  --background: oklch(0.985 0.008 87);
+  --foreground: oklch(0.28 0.035 246);
+  --ink: oklch(0.285 0.052 248);
+  --sea: oklch(0.50 0.070 223);
+  --sage: oklch(0.56 0.055 147);
+  --antique: oklch(0.68 0.09 78);
+  --parchment: oklch(0.954 0.025 83);
+  --muted: oklch(0.955 0.014 91);
+  --muted-foreground: oklch(0.51 0.031 242);
+  --primary: oklch(0.355 0.063 244);
+  --primary-foreground: oklch(0.984 0.012 86);
+  --secondary: oklch(0.936 0.035 148);
+  --secondary-foreground: oklch(0.34 0.050 151);
+  --accent: oklch(0.95 0.031 84);
+  --accent-foreground: oklch(0.34 0.046 245);
+  --card: oklch(0.995 0.005 86);
+  --card-foreground: oklch(0.28 0.035 246);
+  --border: oklch(0.875 0.024 84);
+  --input: oklch(0.89 0.024 87);
+  --ring: oklch(0.56 0.066 220);
+  --sea-deep: oklch(0.435 0.075 233);
+  --water-light: oklch(0.77 0.072 215);
+  --water-shallow: oklch(0.85 0.077 202);
+  --sand-light: oklch(0.923 0.043 82);
+  --sage-soft: oklch(0.84 0.042 147);
+}
+
+.dark {
+  --background: oklch(0.985 0.008 87);
+  --foreground: oklch(0.28 0.035 246);
+  --ink: oklch(0.285 0.052 248);
+  --primary: oklch(0.355 0.063 244);
+  --primary-foreground: oklch(0.984 0.012 86);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button, input, textarea, select { font: inherit; }
+  ::selection { background: var(--color-sage); color: var(--color-ink); }
+}
+
+.welcome-shell {
+  background:
+    radial-gradient(ellipse at 70% 80%, color-mix(in oklab, var(--color-sage) 10%, transparent), transparent 34%),
+    var(--color-background);
+}
+.welcome-header { min-height: 82px; }
+.welcome-main { min-height: min(760px, calc(100svh - 144px)); }
+.welcome-portrait {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-sand-light);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-antique) 24%, transparent);
+}
+.welcome-portrait img { object-position: center 55%; }
+.portrait-annotation {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+}
+.welcome-footer { min-height: 50px; }
+.font-display { font-family: var(--font-display); }
+.eyebrow {
+  color: var(--color-sea);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.brand-compass {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-antique);
+}
+.brand-compass svg { width: 100%; height: 100%; overflow: visible; }
+.brand-compass circle,
+.brand-compass path { stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
+.brand-compass svg > path:first-of-type { fill: color-mix(in oklab, var(--color-antique) 12%, transparent); }
+
+.voyage-primary {
+  border: 1px solid color-mix(in oklab, var(--color-antique) 62%, var(--color-ink));
+  border-radius: 4px;
+  background: var(--color-ink);
+  color: var(--color-primary-foreground);
+  box-shadow: 0 2px 0 color-mix(in oklab, var(--color-antique) 45%, transparent);
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.voyage-primary:hover { background: var(--color-sea-deep); box-shadow: 0 3px 0 color-mix(in oklab, var(--color-antique) 55%, transparent); transform: translateY(-1px); }
+.voyage-primary:active { transform: translateY(0); }
+.voyage-primary:disabled { cursor: not-allowed; opacity: .48; }
+.paper-action {
+  border-color: color-mix(in oklab, var(--color-antique) 45%, var(--color-border));
+  background: color-mix(in oklab, var(--color-parchment) 68%, white);
+  color: var(--color-ink);
+}
+.paper-action:hover { border-color: var(--color-antique); background: var(--color-parchment); }
+
+.nav-item {
+  min-height: 36px;
+  gap: 6px;
+  padding-inline: 9px;
+  color: var(--color-muted-foreground);
+}
+.nav-item-active { background: var(--color-secondary); color: var(--color-ink); }
+.header-settings { color: var(--color-muted-foreground); }
+.header-settings-active { background: var(--color-secondary); color: var(--color-ink); }
+
+.ocean-scene {
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--water-light) 0%, var(--water-light) 42%, var(--water-shallow) 59%, var(--sea) 100%);
+}
+.sky-wash {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 47%;
+  background:
+    radial-gradient(ellipse at 78% 20%, color-mix(in oklab, white 76%, transparent), transparent 38%),
+    linear-gradient(180deg, color-mix(in oklab, white 23%, var(--water-light)), transparent);
+}
+.distant-island { position: absolute; z-index: -1; top: 48%; left: -2%; width: 46%; height: 12%; opacity: .82; }
+.distant-island span { position: absolute; bottom: 0; display: block; height: 68%; border-radius: 95% 95% 0 0; background: color-mix(in oklab, var(--sage) 60%, var(--water-light)); }
+.distant-island span:first-child { left: 1%; width: 60%; transform: rotate(-4deg); }
+.distant-island span:last-child { left: 33%; width: 63%; height: 88%; }
+.distant-ship {
+  position: absolute;
+  top: 20%;
+  right: 14%;
+  width: clamp(65px, 15%, 130px);
+  color: color-mix(in oklab, var(--color-ink) 72%, var(--color-sea));
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+  opacity: .77;
+}
+.distant-ship .ship-wave { stroke: white; stroke-width: 2; }
+.scene-gulls {
+  position: absolute;
+  top: 17%;
+  left: 13%;
+  color: color-mix(in oklab, var(--color-ink) 58%, var(--water-light));
+  font-family: var(--font-display);
+  font-size: clamp(14px, 3vw, 24px);
+  opacity: .72;
+}
+.wave { position: absolute; z-index: -1; right: -7%; bottom: -25%; left: -7%; height: 61%; border-radius: 48% 52% 0 0 / 18% 20% 0 0; }
+.wave-back {
+  bottom: -30%;
+  background: color-mix(in oklab, var(--color-sea) 76%, var(--water-shallow));
+  transform: rotate(-3deg);
+}
+.wave-front {
+  bottom: -43%;
+  left: -11%;
+  background: linear-gradient(170deg, color-mix(in oklab, var(--water-shallow) 55%, var(--color-sea)) 0%, var(--color-sea) 51%, color-mix(in oklab, var(--color-ink) 70%, var(--color-sea)) 100%);
+  transform: rotate(3deg);
+}
+.water-shimmer {
+  position: absolute;
+  right: 9%;
+  bottom: 28%;
+  width: 25%;
+  height: 14%;
+  opacity: .34;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, color-mix(in oklab, white 80%, transparent) 10px 11px, transparent 12px 19px);
+  clip-path: ellipse(50% 48% at 50% 50%);
+}
+.bottle-position {
+  position: absolute;
+  z-index: 2;
+  top: 55%;
+  left: 52%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+}
+.bottle-button { animation: bottle-bob 3.4s ease-in-out infinite; filter: drop-shadow(0 8px 10px color-mix(in oklab, var(--color-ink) 24%, transparent)); }
+.bottle-button:hover { filter: drop-shadow(0 10px 13px color-mix(in oklab, var(--color-ink) 31%, transparent)); }
+.bottle-svg { width: 100%; height: 100%; overflow: visible; color: color-mix(in oklab, var(--color-ink) 60%, var(--color-sea)); }
+.bottle-retrieved { top: 45%; transition: top .65s cubic-bezier(.22,.68,0,1.12); }
+.bottle-retrieved .bottle-button { animation: bottle-arrive .75s cubic-bezier(.22,.68,0,1.12) both; }
+.bottle-retrieved .bottle-svg { transform: scale(1.12); transition: transform .55s ease; }
+.bottle-invitation {
+  position: absolute;
+  top: calc(100% - 3px);
+  display: flex;
+  width: max-content;
+  max-width: 80vw;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid color-mix(in oklab, white 55%, var(--water-light));
+  border-radius: 99px;
+  background: color-mix(in oklab, white 86%, transparent);
+  padding: 7px 13px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+}
+.scene-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: color-mix(in oklab, white 83%, var(--color-ink));
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: italic;
+}
+.question-paper {
+  z-index: 3;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--color-antique) 36%, var(--color-border));
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 8% 14%, color-mix(in oklab, white 76%, transparent), transparent 39%),
+    linear-gradient(154deg, color-mix(in oklab, white 55%, var(--color-parchment)) 0%, var(--color-parchment) 70%, color-mix(in oklab, var(--color-antique) 15%, var(--color-parchment)) 100%);
+  box-shadow: 0 13px 30px color-mix(in oklab, var(--color-ink) 11%, transparent), 0 2px 5px color-mix(in oklab, var(--color-antique) 15%, transparent);
+  animation: paper-reveal .38s cubic-bezier(.18,.72,.35,1) both;
+}
+.question-paper::before, .question-paper::after {
+  position: absolute;
+  right: 14px;
+  left: 14px;
+  height: 1px;
+  background: color-mix(in oklab, var(--color-antique) 38%, transparent);
+  content: "";
+}
+.question-paper::before { top: 10px; }
+.question-paper::after { bottom: 9px; }
+.paper-topline { display: flex; align-items: center; justify-content: center; gap: 11px; color: var(--color-antique); }
+.paper-topline span { color: var(--color-sea); font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.paper-category { margin-top: 14px; text-align: center; color: var(--color-sea); font-family: var(--font-display); font-size: 14px; font-style: italic; }
+.answer-input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid color-mix(in oklab, var(--color-antique) 35%, var(--color-input));
+  border-radius: 4px;
+  background: color-mix(in oklab, white 70%, var(--color-parchment));
+  padding: 10px 12px;
+  color: var(--color-foreground);
+  line-height: 1.65;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.answer-input::placeholder { color: color-mix(in oklab, var(--color-muted-foreground) 76%, white); }
+.answer-input:focus { border-color: var(--color-sea); box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-sea) 18%, transparent); }
+.field-label { display: block; color: var(--color-ink); font-size: 12px; font-weight: 600; }
+.field-hint { margin-left: 5px; color: var(--color-muted-foreground); font-size: 11px; font-weight: 400; }
+.draw-bottle-button { border-color: color-mix(in oklab, var(--color-sea) 26%, var(--color-border)); color: var(--color-ink); }
+.draw-bottle-button:hover { border-color: var(--color-sea); background: var(--color-secondary); }
+.favourite-button { color: var(--color-antique); }
+.favourite-active { color: oklch(0.54 0.105 27); }
+
+.compass-navigator { padding-top: 5px; }
+.compass-map {
+  position: relative;
+  width: min(100%, 330px);
+  aspect-ratio: 1 / .93;
+  margin: 16px auto 0;
+}
+.compass-orbit { position: absolute; top: 50%; left: 50%; border: 1px solid color-mix(in oklab, var(--color-antique) 33%, var(--color-border)); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.compass-orbit-outer { width: 66%; aspect-ratio: 1; }
+.compass-orbit-inner { width: 44%; aspect-ratio: 1; border-style: dashed; opacity: .75; }
+.compass-map-mark { position: absolute; top: 50%; left: 50%; display: flex; width: 26%; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; gap: 0; border: 1px solid color-mix(in oklab, var(--color-antique) 35%, var(--color-border)); border-radius: 50%; background: color-mix(in oklab, var(--color-parchment) 65%, var(--color-background)); transform: translate(-50%,-50%); }
+.compass-map-mark .brand-compass { color: var(--color-antique); }
+.compass-map-mark > span:last-child { margin-top: -2px; color: var(--color-sea); font-family: var(--font-display); font-size: 11px; font-style: italic; }
+.compass-point {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  min-height: 37px;
+  width: 108px;
+  place-items: center;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--color-background);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.compass-point:hover { border-color: color-mix(in oklab, var(--color-antique) 48%, transparent); color: var(--color-ink); }
+.compass-point:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+.compass-point-active { border-color: color-mix(in oklab, var(--color-antique) 48%, var(--color-border)); background: var(--color-secondary); color: var(--color-ink); }
+.compass-footnote { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: -1px; color: var(--color-muted-foreground); font-family: var(--font-display); font-size: 13px; font-style: italic; }
+.category-quick { justify-content: flex-start; border: 1px solid var(--color-border); padding-inline: 9px; font-size: 12px; line-height: 1.35; }
+.category-quick-active { background: var(--color-secondary); color: var(--color-ink); }
+
+.page-section, .settings-section { padding-top: 9px; }
+.section-heading { display: flex; align-items: flex-start; gap: 16px; }
+.section-heading-icon { display: inline-flex; flex: 0 0 auto; width: 41px; height: 41px; align-items: center; justify-content: center; border: 1px solid color-mix(in oklab, var(--color-antique) 43%, var(--color-border)); border-radius: 50%; background: var(--color-parchment); color: var(--color-sea); }
+.log-entries { border-top: 1px solid color-mix(in oklab, var(--color-antique) 33%, var(--color-border)); }
+.journal-entry { display: flex; align-items: flex-start; gap: 14px; border-bottom: 1px solid color-mix(in oklab, var(--color-antique) 32%, var(--color-border)); padding: 20px 1px; }
+.entry-stamp { display: flex; flex: 0 0 auto; width: 32px; height: 32px; align-items: center; justify-content: center; border: 1px solid color-mix(in oklab, var(--color-antique) 46%, var(--color-border)); border-radius: 50%; color: var(--color-sea); }
+.entry-category { color: var(--color-sea); font-size: 11px; font-weight: 600; }
+.entry-dot { color: var(--color-antique); }
+.answer-note { border-left: 1px solid color-mix(in oklab, var(--color-antique) 49%, var(--color-border)); padding: 2px 0 2px 10px; }
+.entry-memory-note { margin-top: 12px; border-left: 2px solid var(--color-sage); padding: 5px 0 5px 10px; color: var(--color-sea); font-family: var(--font-display); font-size: 16px; font-style: italic; }
+.entry-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 2px; }
+.entry-icon-button { width: 34px; height: 34px; color: var(--color-muted-foreground); }
+.entry-icon-button:hover, .entry-icon-saved { color: var(--color-antique); }
+.entry-icon-saved svg { fill: currentColor; }
+.empty-state { display: flex; min-height: 255px; flex-direction: column; align-items: center; justify-content: center; border-bottom: 1px solid color-mix(in oklab, var(--color-antique) 33%, var(--color-border)); padding: 36px 16px 44px; text-align: center; }
+.saved-notice { position: fixed; z-index: 50; right: 20px; bottom: 20px; display: flex; max-width: calc(100vw - 40px); align-items: center; gap: 9px; border: 1px solid color-mix(in oklab, var(--color-sage) 38%, var(--color-border)); border-radius: 4px; background: var(--color-background); padding: 12px 16px; color: var(--color-ink); box-shadow: 0 8px 22px color-mix(in oklab, var(--color-ink) 12%, transparent); animation: notice-rise .2s ease both; }
+
+.chest-tabs { border-bottom: 1px solid var(--color-border); padding-bottom: 11px; }
+.chest-tab { min-height: 38px; gap: 7px; color: var(--color-muted-foreground); }
+.chest-tab-active { background: var(--color-ink); color: var(--color-primary-foreground); }
+.chest-tab-active:hover { background: var(--color-sea-deep); color: var(--color-primary-foreground); }
+.tab-count { display: inline-grid; min-width: 20px; height: 20px; place-items: center; border-radius: 99px; background: color-mix(in oklab, currentColor 12%, transparent); padding: 0 5px; font-size: 10px; }
+.saved-question-list { border-top: 1px solid color-mix(in oklab, var(--color-antique) 32%, var(--color-border)); }
+.saved-question { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid color-mix(in oklab, var(--color-antique) 32%, var(--color-border)); padding: 17px 1px; }
+.memory-card { border: 1px solid color-mix(in oklab, var(--color-antique) 40%, var(--color-border)); border-radius: 4px; background: color-mix(in oklab, var(--color-parchment) 57%, var(--color-background)); padding: 17px 18px 12px; }
+.settings-form { border-top: 1px solid color-mix(in oklab, var(--color-antique) 33%, var(--color-border)); padding-top: 21px; }
+
+@keyframes bottle-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+@keyframes bottle-arrive { 0% { transform: translateY(20px) scale(.88) rotate(-8deg); opacity: .72; } 70% { transform: translateY(-5px) scale(1.05) rotate(2deg); opacity: 1; } 100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; } }
+@keyframes paper-reveal { from { transform: translateY(14px) scale(.988); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+@keyframes notice-rise { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+@media (min-width: 1024px) {
+  .category-select-mobile { display: none; }
+}
+
+@media (max-width: 640px) {
+  .welcome-header { min-height: 67px; }
+  .welcome-main { min-height: auto; }
+  .welcome-portrait img { min-height: 238px; max-height: 345px; object-position: 48% 53%; }
+  .journal-entry { gap: 9px; padding: 16px 0; }
+  .entry-stamp { width: 28px; height: 28px; }
+  .entry-stamp svg { width: 13px; height: 13px; }
+  .entry-actions { margin-left: -4px; }
+  .entry-icon-button { width: 30px; height: 30px; }
+  .saved-question { align-items: flex-start; gap: 10px; }
+  .section-heading { gap: 11px; }
+  .section-heading-icon { width: 35px; height: 35px; }
+  .compass-map { width: min(100%, 300px); }
+  .compass-point { width: 93px; min-height: 34px; font-size: 11px; }
+  .compass-map-mark .brand-compass { width: 45px !important; height: 45px !important; }
+  .question-paper { margin-top: -9px; }
+  .wave-front { bottom: -47%; }
+  .bottle-position { top: 54%; }
+  .bottle-retrieved { top: 43%; }
+  .paper-topline span { font-size: 9px; }
+  .category-select-mobile { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 /* ===== Sea scene (append to the end of src/styles.css) ===== */
 .sea-scene {
   position: relative;
