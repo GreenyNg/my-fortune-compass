@@ -1,34 +1,22 @@
 import { useRef, type CSSProperties, type PointerEvent } from "react";
-import sky from "@/assets/scene/sky.webp";
-import headlands from "@/assets/scene/headlands.webp";
-import ship from "@/assets/scene/ship.webp";
-import wavesMid from "@/assets/scene/waves-mid.webp";
-import bottle from "@/assets/scene/bottle.webp";
-import cork from "@/assets/scene/cork.webp";
-import parchment from "@/assets/scene/parchment.webp";
-import wavesFront from "@/assets/scene/waves-front.webp";
-import shoreline from "@/assets/scene/shoreline.webp";
+import bottle from "../assets/scene/bottle.webp";
+import cork from "../assets/scene/cork.webp";
+import headlands from "../assets/scene/headlands.webp";
+import parchment from "../assets/scene/parchment.webp";
+import ship from "../assets/scene/ship.webp";
+import shoreline from "../assets/scene/shoreline.webp";
+import sky from "../assets/scene/sky.webp";
+import wavesFront from "../assets/scene/waves-front.webp";
+import wavesMid from "../assets/scene/waves-mid.webp";
+import type { ScenePhase } from "../hooks/useCompass";
 
-/** idle: bottle bobs. swell: bottle sinks. arrive: new bottle drifts in. uncork: cork pops, scroll rises. */
-export type ScenePhase = "idle" | "swell" | "arrive" | "uncork";
-
-function Layer({
-  name,
-  src,
-  depth,
-  sway,
-}: {
-  name: string;
-  src: string;
-  depth: number;
-  sway?: number;
-}) {
-  const style = { "--depth": depth } as CSSProperties;
+/** One illustrated layer. Higher `depth` moves more with the pointer; `sway` is the drift period in seconds. */
+function Layer({ name, src, depth, sway }: { name: string; src: string; depth: number; sway?: number }) {
   const imgStyle = sway
     ? ({ "--sway": `${sway}s`, "--sway-delay": `${-depth}s` } as CSSProperties)
     : undefined;
   return (
-    <div className="scene-layer" style={style} aria-hidden="true">
+    <div className="scene-layer" style={{ "--depth": depth } as CSSProperties} aria-hidden="true">
       <img
         src={src}
         alt=""
@@ -83,11 +71,7 @@ export function SeaScene({
       <Layer name="waves-mid" src={wavesMid} depth={18} sway={16} />
 
       <div className={`sea-bottle phase-${phase} ${open ? "is-open" : ""}`}>
-        <button
-          type="button"
-          className="sea-bottle-button"
-          aria-label="Draw a message bottle from the sea"
-        >
+        <button type="button" className="sea-bottle-button" aria-label="Draw a message bottle from the sea">
           <span className="bottle-tilt">
             <img src={parchment} alt="" draggable={false} className="bottle-scroll" />
             <img src={bottle} alt="" draggable={false} className="bottle-img" />
@@ -107,9 +91,7 @@ export function SeaScene({
       <Layer name="waves-front" src={wavesFront} depth={34} sway={11} />
       <Layer name="shoreline" src={shoreline} depth={46} />
 
-      {showInvitation && phase === "idle" && (
-        <p className="sea-invite">A message has found you. Tap the bottle.</p>
-      )}
+      {showInvitation && phase === "idle" && <p className="sea-invite">A message has found you. Tap the bottle.</p>}
     </div>
   );
 }
