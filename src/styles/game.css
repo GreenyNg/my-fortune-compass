@@ -1,0 +1,89 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 16px 16px 40px;
+}
+.game-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.brand-button { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.brand-button span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+.count { display: inline-grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border-radius: 99px; background: color-mix(in oklab, currentColor 12%, transparent); font-size: 10px; }
+
+.controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; }
+.star { color: var(--antique); }
+.star-on { color: var(--burgundy); }
+
+/* The question note */
+.note {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: -18px auto 0;
+  padding: 36px 16px 28px;
+  border: 1px solid color-mix(in oklab, var(--antique) 36%, var(--border));
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 8% 14%, color-mix(in oklab, white 76%, transparent), transparent 39%),
+    linear-gradient(154deg, color-mix(in oklab, white 55%, var(--parchment)) 0%, var(--parchment) 70%, color-mix(in oklab, var(--antique) 15%, var(--parchment)) 100%);
+  box-shadow: 0 13px 30px color-mix(in oklab, var(--ink) 11%, transparent), 0 2px 5px color-mix(in oklab, var(--antique) 15%, transparent);
+  animation: note-reveal 0.38s cubic-bezier(0.18, 0.72, 0.35, 1) both;
+}
+.note-flipped { rotate: 180deg; }
+.note-seal {
+  position: absolute; top: -26px; left: 50%; width: 54px; height: auto; translate: -50% 0;
+  filter: drop-shadow(0 3px 4px color-mix(in oklab, var(--ink) 25%, transparent));
+  animation: seal-stamp 0.5s 0.15s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.turn-cue { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.turn-text { color: var(--sea); font-size: 13px; font-weight: 600; }
+.turn-needle { width: 34px; height: 34px; color: var(--antique); }
+.turn-needle g { transform-origin: 24px 24px; animation: needle-swing 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.note-category { margin-top: 12px; text-align: center; color: var(--sea); font-family: var(--font-display); font-style: italic; font-size: 14px; }
+.note-question {
+  max-width: 540px; margin: 12px auto 0; text-align: center; text-wrap: balance;
+  font-family: var(--font-display); font-weight: 500; font-size: 28px; line-height: 1.16; color: var(--ink);
+}
+
+/* The menu sheet */
+.sheet {
+  width: min(640px, 100%); max-width: none; max-height: 85svh;
+  margin: auto auto 0; padding: 0; border: 0;
+  border-radius: 8px 8px 0 0; background: var(--background); color: var(--foreground);
+}
+.sheet::backdrop { background: color-mix(in oklab, var(--ink) 40%, transparent); }
+.sheet[open] { animation: sheet-up 0.25s ease-out both; }
+.sheet-body { padding: 20px 20px 32px; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.sheet-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 500; color: var(--ink); }
+.sheet-head p { color: var(--muted-foreground); }
+.field-label { margin: 22px 0 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.sea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.chip { min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: none; text-align: left; font-size: 12px; line-height: 1.35; color: var(--muted-foreground); cursor: pointer; }
+.chip:hover { color: var(--ink); }
+.chip-active { background: var(--sage-soft); color: var(--ink); }
+.starred { border-top: 1px solid var(--border); }
+.starred li { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.starred-open { flex: 1; min-width: 0; padding: 0; border: 0; background: none; text-align: left; font-family: var(--font-display); font-size: 18px; line-height: 1.3; color: var(--ink); cursor: pointer; }
+.starred-open:hover { color: var(--sea); }
+.name-grid { display: grid; gap: 12px; }
+.input {
+  width: 100%; min-height: 42px; padding: 10px 12px; outline: none;
+  border: 1px solid color-mix(in oklab, var(--antique) 35%, var(--border));
+  border-radius: var(--radius); background: color-mix(in oklab, white 70%, var(--parchment));
+}
+.input:focus { border-color: var(--sea); box-shadow: 0 0 0 2px color-mix(in oklab, var(--sea) 18%, transparent); }
+
+@keyframes note-reveal { from { transform: translateY(14px) scale(0.988); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes seal-stamp { from { transform: scale(1.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes needle-swing { from { transform: rotate(-220deg); } to { transform: rotate(var(--needle-end, 25deg)); } }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (min-width: 641px) {
+  .game { padding-inline: 24px; }
+  .note { margin-top: -26px; padding-inline: 20px; }
+  .note-question { font-size: 36px; }
+  .name-grid { grid-template-columns: 1fr 1fr; }
+}
