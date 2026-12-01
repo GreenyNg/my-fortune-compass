@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Compass as CompassIcon, RotateCw, Star } from "lucide-react";
+import { Compass as CompassIcon, RotateCw, Share2, Star } from "lucide-react";
 import type { Compass } from "../hooks/useCompass";
+import { useShareImage } from "../hooks/useShareImage";
 import { BrandCompass } from "./BrandCompass";
 import { MenuSheet } from "./MenuSheet";
 import { QuestionNote } from "./QuestionNote";
@@ -10,6 +11,11 @@ export function Game({ compass, onHome }: { compass: Compass; onHome: () => void
   const [menuOpen, setMenuOpen] = useState(false);
   const { question, phase } = compass;
   const busy = phase !== "idle";
+  const card =
+    question && compass.revealed
+      ? { question: question.text, category: compass.categoryName, turn: compass.turn, turnText: compass.turnText }
+      : null;
+  const shareImage = useShareImage(card);
 
   return (
     <div className="game">
@@ -56,6 +62,18 @@ export function Game({ compass, onHome }: { compass: Compass; onHome: () => void
             >
               <Star size={19} fill={compass.starred ? "currentColor" : "none"} />
             </button>
+            {card && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-icon btn-lg"
+                aria-label="Share this question as an image"
+                title="Share as image"
+                disabled={shareImage.busy}
+                onClick={shareImage.share}
+              >
+                <Share2 size={18} />
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-ghost btn-icon btn-lg"
@@ -68,6 +86,12 @@ export function Game({ compass, onHome }: { compass: Compass; onHome: () => void
           </>
         )}
       </div>
+
+      {shareImage.message && (
+        <p className="toast" role="status">
+          {shareImage.message}
+        </p>
+      )}
 
       <MenuSheet compass={compass} open={menuOpen} onClose={() => setMenuOpen(false)} />
     </div>
